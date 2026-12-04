@@ -1,0 +1,4 @@
+- Run every script from an elevated Windows PowerShell 5.1 prompt, not PowerShell 7.
+- Run scripts with `powershell -ExecutionPolicy Bypass -File .\<Script>.ps1 -Project <Project>` from `C:\Migration\scripts`.
+- Put project-specific settings only in `projects\<Project>\project.psd1`, not in `common\`.
+- Keep project names out of `common\SitecoreMigration.psm1`.
