@@ -529,7 +529,8 @@ function Remove-Databases {
 
     foreach ($db in $Plan.Databases) {
         if ($PSCmdlet.ShouldProcess($db, "Drop database on $SqlServer")) {
-            $q = "ALTER DATABASE [$db] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$db];"
+            $id = $db.Replace(']', ']]')   # names come from sys.databases: escape them as identifiers
+            $q = "ALTER DATABASE [$id] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$id];"
             $r = Invoke-SqlQuery -Query $q
             if ($r.ExitCode -eq 0) { Write-Ok $db } else { Write-Warn "$db -> $($r.Output)" }
         }
@@ -540,7 +541,7 @@ function Remove-Databases {
 
     foreach ($login in $Plan.SqlLogins) {
         if ($PSCmdlet.ShouldProcess($login, "Drop login on $SqlServer")) {
-            $r = Invoke-SqlQuery -Query "DROP LOGIN [$login];"
+            $r = Invoke-SqlQuery -Query "DROP LOGIN [$($login.Replace(']', ']]'))];"
             if ($r.ExitCode -eq 0) { Write-Ok $login } else { Write-Warn "$login -> $($r.Output)" }
         }
     }
