@@ -1,0 +1,9 @@
+# Real project configs hold client-specific names: keep them local.
+migration/projects/*
+!migration/projects/_template/
+!migration/projects/Contoso/
+!migration/projects/Fabrikam/
+
+# Migration output (private keys, SQL login hashes) and installers.
+bundle/
+installers/
